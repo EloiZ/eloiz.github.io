@@ -7,7 +7,7 @@
   arxiv={2611.37876},
   code={https://github.com/valeoai/argus},
   website={https://valeoai.github.io/Argus/},
-  abstract={Self-play RL in simulation lets driving scale with compute, but learning from scratch needs cheap-to-render observations. Argus inherits all of its driving skills from Argus-Raster, a raster self-play policy, by aligning a pretrained image encoder on real camera views to match the raster policy's features, needing little camera data to beat camera planners trained on far more driving hours.},
+  abstract={Self-play RL lets driving scale with compute rather than with logged human data, but learning from scratch needs cheap-to-render observations. Argus asks how much realism that simulation actually needs, and finds less than one might expect: coarse vehicle physics, a handful of towns and cities, low-resolution rasters, and no learned reward model are all enough, so long as self-play itself supplies reactive traffic. Argus inherits all of its driving skills from Argus-Raster, a raster policy trained this way by self-play, by aligning a pretrained image encoder on real camera views to match its features: with as little as 25 hours of camera data, it beats camera planners trained on far more driving hours.},
   title={{Argus}: From Rasterized-Camera Self-Play to Real-Camera Driving},
   author={Yuan Yin and Elias Ramzi and Tuan-Hung Vu and Marc Lafon and Yihong Xu and Éloi Zablocki and Alexandre Boulch and Andrei Bursuc and Matthieu Cord},
   journal={preprint},
