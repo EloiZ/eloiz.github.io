@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-[MCL-VLA](/publications#cardiel2026mclvla) is out on arXiv. We bring winner-takes-all multiple choice learning to driving VLAs: a few learnable queries predict several plausible trajectories at once, and a scoring query picks which one to execute.
+[MCL-VLA](/publications#cardiel2026mclvla) is out on arXiv. We bring winner-takes-all (WTA) multiple choice learning to driving VLAs: a few learnable queries predict several plausible trajectories at once, and a scoring query picks which one to execute.
