@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-[LaDrive](/publications#karypidis2026ladrive) is out on arXiv. LaDrive is a world-action model: we show that frozen vision-foundation-model features are good enough, as long as you learn to predict the future scene and the ego trajectory jointly, in a compact latent space.
+[LaDrive](/publications#karypidis2026ladrive) is out on arXiv. LaDrive is a world-action model: we show that frozen vision-foundation-model features suffice, as long as you learn to predict the future scene and the ego trajectory jointly, in a compact latent space.
