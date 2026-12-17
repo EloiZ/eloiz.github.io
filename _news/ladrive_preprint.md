@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-[LaDrive](/publications#karypidis2026ladrive) is out on arXiv. It predicts the future scene and the ego trajectory together, in a compact latent space built on frozen vision-foundation-model features and shaped jointly by forecasting and planning, reaching strong results on NAVSIM and driving well in closed loop on HUGSIM, Odyssey and AlpaSim.
+[LaDrive](/publications#karypidis2026ladrive) is out on arXiv. We show that what matters for planning is not the space a world model predicts in, pixels or raw foundation-model features, but shaping that space jointly for forecasting and planning: this simple recipe reaches strong results on NAVSIM and drives well in closed loop on HUGSIM, Odyssey and AlpaSim.
