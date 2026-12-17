@@ -219,3 +219,11 @@
 "meziane":
   - firstname: ["Sara"]
     url: https://www.isir.upmc.fr/personnel/meziane/
+
+"karypidis":
+  - firstname: ["Efstathios"]
+    url: https://scholar.google.com/citations?user=jif2JYsAAAAJ
+
+"komodakis":
+  - firstname: ["Nikos"]
+    url: https://www.csd.uoc.gr/~komod/
