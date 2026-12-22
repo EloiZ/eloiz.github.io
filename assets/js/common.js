@@ -17,6 +17,24 @@ $(document).ready(function () {
   });
   $("a").removeClass("waves-effect waves-light");
 
+  // play animated publication previews on hover only
+  $("img[data-animated]").each(function () {
+    const img = this;
+    const still = img.src;
+    $(img).on("mouseenter", function () {
+      const animation = new Image();
+      img.dataset.hovered = "true";
+      animation.onload = function () {
+        if (img.dataset.hovered === "true") img.src = img.dataset.animated;
+      };
+      animation.src = img.dataset.animated;
+    });
+    $(img).on("mouseleave", function () {
+      img.dataset.hovered = "false";
+      img.src = still;
+    });
+  });
+
   // bootstrap-toc
   if ($("#toc-sidebar").length) {
     // remove related publications years from the TOC
