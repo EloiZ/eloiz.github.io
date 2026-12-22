@@ -8,6 +8,7 @@ subtitle: Senior research scientist at <a href='https://valeoai.github.io'>valeo
 profile:
   align: left
   image: photo_eloi_zablocki.jpg
+  image_alt: Portrait of Éloi Zablocki
   image_circular: false # crops the image to make it circular
 #  more_info: >
 #    <p>555 your office number</p>
@@ -15,7 +16,7 @@ profile:
 #    <p>Your City, State 12345</p>
 
 news: true # includes a list of news items
-selected_papers: false # includes a list of papers marked as "selected={true}"
+selected_papers: true # includes a list of papers marked as "selected={true}"
 social: false # includes social icons at the bottom of the page
 students: true
 ---

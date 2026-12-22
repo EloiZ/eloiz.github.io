@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-[BEEF](/publications#bartoccioni2023lidartouch), our self-driving model that explains its decisions with natural language, is accepted at Pattern Recognition 2021.
+[BEEF](/publications#benyounes2022beef), our self-driving model that explains its decisions with natural language, is accepted at Pattern Recognition 2021.

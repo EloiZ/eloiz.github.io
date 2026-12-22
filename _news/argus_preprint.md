@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-[Argus](/publications#yin2026argus) is out on arXiv. We drive entirely in an ultra-simplified, scalable raster-world simulation built with [Pictura](/publications#yin2026pictura). A cheap alignment then turns that raster world into the real world: with no further training, the policy drives zero-shot, state-of-the-art, on closed-loop photorealistic benchmarks.
+[Argus](/publications#yin2026argus) is out on arXiv. We drive entirely in an ultra-simplified, scalable raster-world simulation built with [Pictura](/publications#yin2026pictura). Only the image encoder is then aligned, cheaply, to real camera views: the driving skills transfer as they are, and reach the state of the art on closed-loop photorealistic benchmarks.
