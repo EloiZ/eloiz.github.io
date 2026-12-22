@@ -27,6 +27,7 @@ Custom (non-standard BibTeX) fields are used by the theme and stripped from the 
 citation (see `filtered_bibtex_keywords` in `_config.yml`):
 - `preview={img.webp}` — thumbnail in `assets/img/publication_preview/`. Images are served as is (no
   build-time resizing): convert to `.webp` first, max 1400px wide (800px if animated, instead of `.gif`).
+  For an animated preview, also add a one-frame `img-still.webp` (max 600px): it is shown until hovered.
 - `selected={true}` — marks a paper as "selected" (only shown if `selected_papers: true`).
 - `abstract`, `arxiv`, `code`, `website`, `pdf`, `html`, `video`, `slides`, `poster`,
   `award`, `bibtex_show={true}`.

@@ -69,6 +69,10 @@
       {% if include.zoomable %}
         data-zoomable
       {% endif %}
+      {% if include.animated %}
+        data-animated="{{ include.animated | relative_url }}"
+        data-zoom-src="{{ include.animated | relative_url }}"
+      {% endif %}
       {% if include.loading %}
         loading="{{ include.loading }}"
       {% elsif site.lazy_loading_images %}

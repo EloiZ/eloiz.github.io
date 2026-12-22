@@ -1,17 +1,22 @@
 name: Check for broken links
 
 on:
+  schedule:
+    - cron: "17 14 3 * *" # monthly; GitHub emails the repository owner if it fails
   workflow_dispatch:
 
 jobs:
   link-checker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout the published site
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
 
       - name: Link Checker 🔗
         uses: lycheeverse/lychee-action@v1.9.0
         with:
           fail: true
-          # removed md files that include liquid tags
-          args: --user-agent 'curl/7.54' --exclude-path README.md --exclude-path _pages/404.md --exclude-path _pages/blog.md --exclude-path _posts/2018-12-22-distill.md --exclude-path _posts/2023-04-24-videos.md --verbose --no-progress './**/*.md' './**/*.html'
+          # 403, 429 and 999: sites such as LinkedIn and Google Scholar that refuse automated checks
+          args: --base https://eloiz.github.io --accept 200,206,403,429,999 --max-retries 3 --timeout 30 --no-progress index.html news/index.html publications/index.html
