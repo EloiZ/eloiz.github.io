@@ -192,7 +192,7 @@ collections:
   news:
     defaults:
       layout: post
-    output: true
+    output: false # items are shown inline on the news list, not as separate pages
     permalink: /:collection/:title/
 
 announcements:

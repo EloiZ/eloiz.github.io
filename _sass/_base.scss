@@ -462,8 +462,8 @@ footer.fixed-bottom {
 
 footer.sticky-bottom {
   border-top: 1px solid var(--global-divider-color);
-  padding-top: 2px;
-  padding-bottom: 1px;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
   font-size: 0.9rem;
 
   .container {
@@ -1332,12 +1332,6 @@ ninja-keys::part(ninja-input-wrapper) {
     text-decoration: underline;
 }
 
-@media (min-width: 575px) {
-  ul li {
-    position: relative;
-    left: 20px;
-  }
-}
 
 // Publications: venue badge and description
 
@@ -1366,7 +1360,8 @@ ninja-keys::part(ninja-input-wrapper) {
   .abstract {
     color: var(--global-text-color);
     font-size: 0.95rem;
-    opacity: 0.75;
+    font-weight: 400;
+    opacity: 0.8;
   }
 }
 
@@ -1393,7 +1388,7 @@ ninja-keys::part(ninja-input-wrapper) {
   list-style: none;
 
   li {
-    margin-bottom: 0.75rem;
+    margin: 0 0 0.75rem;
   }
 
   .name {

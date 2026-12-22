@@ -25,6 +25,21 @@ body.fixed-top-nav {
 body.sticky-bottom-footer {
   // Remove padding below footer.
   padding-bottom: 0;
+  // Keep the footer at the bottom of the window on short pages.
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  > .container {
+    flex: 1 0 auto;
+  }
+}
+
+@media (min-width: 576px) {
+  .navbar {
+    padding-left: 0;
+    padding-right: 0;
+  }
 }
 
 .container {
