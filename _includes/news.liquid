@@ -15,7 +15,7 @@
         {% endif %}
         {% for item in news limit: news_limit %}
           <tr>
-            <th scope="row" style="width: 10%">{{ item.date | date: '%b %Y' }}</th>
+            <th scope="row" style="width: 10%; white-space: nowrap">{{ item.date | date: '%b %Y' }}</th>
             <td style="text-align: center;">
               {% case item.type %}
                 {% when 'life' %}
@@ -45,6 +45,5 @@
   {% else %}
     <p>No news so far...</p>
   {% endif %}
-  <br>
 </div>
 

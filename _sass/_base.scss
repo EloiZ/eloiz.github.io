@@ -195,6 +195,10 @@ ul.task-list input[type="checkbox"] {
 .profile {
   width: 100%;
 
+  img {
+    max-width: 240px;
+  }
+
   .more-info {
     margin-bottom: 5px;
     margin-top: 5px;
@@ -217,7 +221,7 @@ ul.task-list input[type="checkbox"] {
 
 @media (min-width: 576px) {
   .profile {
-    width: 30%;
+    width: 25%;
 
     .address {
       p {
@@ -693,7 +697,8 @@ footer.sticky-bottom {
       margin-bottom: 1rem;
 
       .preview {
-        width: 250px; /* Set the desired width */
+        width: 100%;
+        max-width: 250px;
         height: auto; /* Maintain aspect ratio */
         margin: 0 auto; /* Center the image */
         display: block; /* Ensure it behaves like a block element */
@@ -725,7 +730,7 @@ footer.sticky-bottom {
       }
 
       .title {
-        font-weight: bolder;
+        font-weight: 700;
       }
 
       .author {
@@ -739,7 +744,7 @@ footer.sticky-bottom {
         }
 
         > em {
-          border-bottom: 1px solid;
+          font-weight: 700;
           font-style: normal;
         }
 
@@ -1334,3 +1339,73 @@ ninja-keys::part(ninja-input-wrapper) {
   }
 }
 
+// Publications: venue badge and description
+
+.publications ol.bibliography li {
+  .venue {
+    display: inline-block;
+    margin: 0.3rem 0;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid var(--global-theme-color);
+    border-radius: 0.3rem;
+    background-color: var(--global-theme-color);
+    color: var(--global-bg-color);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .venue::first-letter {
+    text-transform: uppercase;
+  }
+
+  .venue-preprint {
+    background-color: transparent;
+    color: var(--global-theme-color);
+  }
+
+  .abstract {
+    color: var(--global-text-color);
+    font-size: 0.95rem;
+    opacity: 0.75;
+  }
+}
+
+// About page
+
+.post strong {
+  font-weight: 700;
+}
+
+@media (min-width: 576px) {
+  // keep the bio beside the photo instead of wrapping under it
+  .profile + .clearfix {
+    overflow: hidden;
+  }
+}
+
+.see-all {
+  margin: 0.5rem 0 2rem;
+}
+
+.people {
+  padding-left: 0;
+  margin-bottom: 2rem;
+  list-style: none;
+
+  li {
+    margin-bottom: 0.75rem;
+  }
+
+  .name {
+    font-weight: 700;
+  }
+
+  .years {
+    margin: 0 0.35rem;
+    opacity: 0.75;
+  }
+
+  .papers {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,15 @@
+<ul class="people">
+  {% for person in include.people %}
+    {% assign p = person[1] %}
+    <li>
+      {% if p.url %}<a class="name" href="{{ p.url }}" target="_blank">{{ p.firstname }} {{ person[0] }}</a>{% else %}<span class="name">{{ p.firstname }} {{ person[0] }}</span>{% endif %}
+      <span class="years">{{ p.year }}{% if p.year_end %}–{{ p.year_end }}{% endif %}</span>
+      {{ p.position }}{% if p.position_now %}. <span class="now">Now: {{ p.position_now }}</span>{% endif %}
+      {% if p.paper %}
+        <div class="papers">
+          {% for paper in p.paper %}<a href="{{ paper[1] }}">{{ paper[0] }}</a> ({{ paper[2] }}){% unless forloop.last %}, {% endunless %}{% endfor %}
+        </div>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

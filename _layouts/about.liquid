@@ -46,6 +46,7 @@ layout: default
         <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
       </h2>
       {% include news.liquid limit=true %}
+      <p class="see-all"><a href="{{ '/news/' | relative_url }}">All news &rarr;</a></p>
     {% endif %}
 
     <!-- Selected papers -->
@@ -54,56 +55,16 @@ layout: default
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Recent Releases</a>
       </h2>
       {% include selected_papers.liquid %}
+      <p class="see-all"><a href="{{ '/publications/' | relative_url }}">All publications &rarr;</a></p>
     {% endif %}
 
 <!-- Students Section -->
 {% if page.students %}
   <h2>Current Students</h2>
-  <ul>
-    {% for student in site.data.students %}
-      <li>
-        {% if student[1].url %}
-          <strong><a href="{{ student[1].url }}" target="_blank">{{ student[1].firstname }} {{ student[0] }}</a></strong>,
-        {% else %}
-          <strong>{{ student[1].firstname }} {{ student[0] }}</strong>,
-        {% endif %}
-        {{ student[1].year }}{% if student[1].year_end %} - {{ student[1].year_end }}{% endif %}: 
-        <em>{{ student[1].position }}</em><br>
-        {% if student[1].paper %}
-          <span>Paper(s):
-            {% for paper in student[1].paper %}
-              <a href="{{ paper[1] }}">{{ paper[0] }}</a> ({{ paper[2] }}){% if forloop.last == false %}, {% endif %}
-            {% endfor %}
-          </span><br>
-        {% endif %}
-      </li><br>
-    {% endfor %}
-  </ul>
+  {% include people.liquid people=site.data.students %}
 
   <h2>Alumni</h2>
-  <ul>
-    {% for student in site.data.alumni %}
-      <li>
-        {% if student[1].url %}
-          <strong><a href="{{ student[1].url }}" target="_blank">{{ student[1].firstname }} {{ student[0] }}</a></strong>, 
-        {% else %}
-          <strong>{{ student[1].firstname }} {{ student[0] }}</strong>,
-        {% endif %}
-        {{ student[1].year }}{% if student[1].year_end %} - {{ student[1].year_end }}{% endif %}:
-        <em>{{ student[1].position }}</em><br>
-        {% if student[1].paper %}
-          <span>Paper(s):
-            {% for paper in student[1].paper %}
-              <a href="{{ paper[1] }}">{{ paper[0] }}</a> ({{ paper[2] }}){% if forloop.last == false %}, {% endif %}
-            {% endfor %}
-          </span><br>
-        {% endif %}
-        {% if student[1].position_now %}
-          <span>Current position: {{ student[1].position_now }}</span><br>
-        {% endif %}
-      </li><br>
-    {% endfor %}
-  </ul>
+  {% include people.liquid people=site.data.alumni %}
 {% endif %}
 
 <h2>Scientific Service</h2>
