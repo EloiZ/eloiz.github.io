@@ -19,4 +19,5 @@ jobs:
         with:
           fail: true
           # 403, 429 and 999: sites such as LinkedIn and Google Scholar that refuse automated checks
-          args: --base https://eloiz.github.io --accept 200,206,403,429,999 --max-retries 3 --timeout 30 --no-progress index.html news/index.html publications/index.html
+          # excluded: sites that time out from GitHub's servers
+          args: --base https://eloiz.github.io --accept 200,206,403,429,999 --max-retries 3 --timeout 30 --no-progress --exclude theses.fr --exclude imagine.enpc.fr index.html news/index.html publications/index.html
