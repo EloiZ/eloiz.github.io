@@ -1470,6 +1470,11 @@ ninja-keys::part(ninja-input-wrapper) {
       .venue {
         font-size: 0.75rem;
       }
+
+      .links a.btn {
+        margin-right: 0.2rem;
+        padding: 0.15rem 0.4rem;
+      }
     }
   }
 }
