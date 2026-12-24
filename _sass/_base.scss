@@ -1423,6 +1423,57 @@ ninja-keys::part(ninja-input-wrapper) {
   }
 }
 
+// On wide screens, highlights become a grid of cards without authors and BibTeX
+@media (min-width: 992px) {
+  .publications.highlights ol.bibliography {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.75rem 1.25rem;
+
+    li {
+      margin: 0;
+
+      .row {
+        display: block;
+        margin: 0;
+      }
+
+      .col-sm-3,
+      .col-sm-9 {
+        max-width: none;
+        padding: 0;
+      }
+
+      .preview {
+        max-width: none;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+        background-color: #ffffff;
+      }
+
+      .title {
+        font-size: 0.95rem;
+        line-height: 1.35;
+      }
+
+      .author,
+      .links a.bibtex,
+      .bibtex.hidden {
+        display: none;
+      }
+
+      .periodical {
+        display: block;
+        margin: 0.15rem 0 0;
+      }
+
+      .venue {
+        font-size: 0.75rem;
+      }
+    }
+  }
+}
+
 // About page
 
 .post strong {
