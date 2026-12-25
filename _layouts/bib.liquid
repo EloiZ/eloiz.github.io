@@ -159,7 +159,10 @@
     {% if entry.type == 'article' %}
       {% capture entrytype %}{{ entry.journal }}{% endcapture %}
     {% elsif proceedings contains entry.type %}
-      {% capture entrytype %}{{ entry.booktitle }}{% endcapture %}
+      {% assign entrytype = entry.booktitle %}
+      {% if entrytype contains ' Workshop' %}
+        {% assign entrytype = entrytype | split: ' Workshop' | first | append: ' Workshop' %}
+      {% endif %}
     {% elsif thesis contains entry.type %}
       {% capture entrytype %}<em>{{ entry.school }}</em>{% endcapture %}
     {% else %}
@@ -184,7 +187,7 @@
     {% assign entrytype_text = entrytype | strip_html | strip %}
     {% capture periodical %}{{ entrytype }}{{ entrymonth }}{{ entryyear }}{% endcapture %}
     <div class="periodical">
-      <span class="venue{% if entry.journal == 'preprint' or entry.journal == 'arxiv' %} venue-preprint{% endif %}">{{ periodical | strip }}</span>
+      <span class="venue{% if entry.journal == 'preprint' or entry.journal == 'arxiv' %} venue-preprint{% endif %}"{% if entry.booktitle contains ' Workshop' %} title="{{ entry.booktitle }}"{% endif %}>{{ periodical | strip }}</span>
       {{ entry.note | strip }}
     </div>
 
