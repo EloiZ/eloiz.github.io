@@ -46,7 +46,7 @@ layout: default
         <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
       </h2>
       {% include news.liquid limit=true %}
-      <p class="see-all"><a href="{{ '/news/' | relative_url }}">All news &rarr;</a></p>
+      <p class="see-all"><a href="{{ '/news/' | relative_url }}">All news <span class="arrow">&rarr;</span></a></p>
     {% endif %}
 
     <!-- Selected papers -->
@@ -55,7 +55,7 @@ layout: default
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Highlights</a>
       </h2>
       {% include selected_papers.liquid %}
-      <p class="see-all"><a href="{{ '/publications/' | relative_url }}">All publications &rarr;</a></p>
+      <p class="see-all"><a href="{{ '/publications/' | relative_url }}">All publications <span class="arrow">&rarr;</span></a></p>
     {% endif %}
 
 <!-- Students Section -->

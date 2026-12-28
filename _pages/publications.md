@@ -76,6 +76,12 @@ nav_order: 2
           : [];
         var visible = theme === "all" || themes.indexOf(theme) !== -1;
         li.style.display = visible ? "" : "none";
+        // Restart the fade-in (see .fade-in in _base.scss).
+        li.classList.remove("fade-in");
+        if (visible) {
+          void li.offsetWidth;
+          li.classList.add("fade-in");
+        }
       });
 
       // Hide year groups (and their headings) that have no visible entries.
@@ -91,12 +97,24 @@ nav_order: 2
       });
     }
 
+    function select(btn) {
+      buttons.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      applyFilter(btn.getAttribute("data-theme"));
+    }
+
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        buttons.forEach(function (b) { b.classList.remove("active"); });
-        btn.classList.add("active");
-        applyFilter(btn.getAttribute("data-theme"));
+        select(btn);
+        // Keep the theme in the address so that a filtered list can be shared.
+        var theme = btn.getAttribute("data-theme");
+        history.replaceState(null, "", location.pathname + (theme === "all" ? "" : "?theme=" + theme));
       });
+    });
+
+    var initial = new URLSearchParams(location.search).get("theme");
+    buttons.forEach(function (btn) {
+      if (initial && initial !== "all" && btn.getAttribute("data-theme") === initial) select(btn);
     });
   });
 </script>
