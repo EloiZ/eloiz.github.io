@@ -1,4 +1,4 @@
-<ul class="people">
+<ul class="people{% if include.columns %} people-columns{% endif %}">
   {% for person in include.people %}
     {% assign p = person[1] %}
     <li>

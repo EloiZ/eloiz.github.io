@@ -40,15 +40,6 @@ layout: default
 
     <div class="clearfix">{{ content }}</div>
 
-    <!-- News -->
-    {% if page.news and site.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
-      </h2>
-      {% include news.liquid limit=true %}
-      <p class="see-all"><a href="{{ '/news/' | relative_url }}">All news <span class="arrow">&rarr;</span></a></p>
-    {% endif %}
-
     <!-- Selected papers -->
     {% if page.selected_papers %}
       <h2>
@@ -58,13 +49,22 @@ layout: default
       <p class="see-all"><a href="{{ '/publications/' | relative_url }}">All publications <span class="arrow">&rarr;</span></a></p>
     {% endif %}
 
+    <!-- News -->
+    {% if page.news and site.announcements.enabled %}
+      <h2>
+        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
+      </h2>
+      {% include news.liquid limit=true %}
+      <p class="see-all"><a href="{{ '/news/' | relative_url }}">All news <span class="arrow">&rarr;</span></a></p>
+    {% endif %}
+
 <!-- Students Section -->
 {% if page.students %}
   <h2>Current Students</h2>
   {% include people.liquid people=site.data.students %}
 
   <h2>Alumni</h2>
-  {% include people.liquid people=site.data.alumni %}
+  {% include people.liquid people=site.data.alumni columns=true %}
 {% endif %}
 
 <h2>Scientific Service</h2>

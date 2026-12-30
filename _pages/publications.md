@@ -16,9 +16,9 @@ nav_order: 2
 <!-- Theme filter bar -->
 <div class="pub-filter" role="group" aria-label="Filter publications by theme">
   <button type="button" class="pub-filter-btn active" data-theme="all">All papers</button>
-  <button type="button" class="pub-filter-btn" data-theme="driving">Autonomous driving &amp; planning</button>
-  <button type="button" class="pub-filter-btn" data-theme="foundation-models">Vision-language &amp; foundation models</button>
-  <button type="button" class="pub-filter-btn" data-theme="perception">Scene understanding &amp; perception</button>
+  <button type="button" class="pub-filter-btn" data-theme="driving">Driving</button>
+  <button type="button" class="pub-filter-btn" data-theme="foundation-models">Foundation models</button>
+  <button type="button" class="pub-filter-btn" data-theme="perception">Perception</button>
   <button type="button" class="pub-filter-btn" data-theme="xai">Explainability</button>
   <button type="button" class="pub-filter-btn" data-theme="world-models">World models</button>
 </div>
@@ -28,7 +28,28 @@ nav_order: 2
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin: 1.5rem 0 0.5rem;
+    margin: 1rem 0 0;
+    padding: 0.6rem 0;
+    position: sticky;
+    top: 57px; /* navbar height */
+    z-index: 5;
+    background-color: var(--global-bg-color);
+  }
+  .pub-filter-btn .count {
+    margin-left: 0.2rem;
+    color: inherit;
+    opacity: 0.7;
+  }
+  @media (max-width: 899px) {
+    /* one line that scrolls sideways */
+    .pub-filter {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .pub-filter-btn {
+      flex: none;
+    }
   }
   .pub-filter-btn {
     border: 1px solid var(--global-theme-color);
@@ -69,12 +90,7 @@ nav_order: 2
     function applyFilter(theme) {
       // Show/hide each publication entry.
       container.querySelectorAll("ol.bibliography > li").forEach(function (li) {
-        var row = li.querySelector("[data-themes]");
-        var raw = row ? row.getAttribute("data-themes") : "";
-        var themes = raw
-          ? raw.split(",").map(function (s) { return s.trim(); })
-          : [];
-        var visible = theme === "all" || themes.indexOf(theme) !== -1;
+        var visible = theme === "all" || themesOf(li).indexOf(theme) !== -1;
         li.style.display = visible ? "" : "none";
         // Restart the fade-in (see .fade-in in _base.scss).
         li.classList.remove("fade-in");
@@ -97,6 +113,20 @@ nav_order: 2
       });
     }
 
+    function themesOf(li) {
+      var row = li.querySelector("[data-themes]");
+      return (row ? row.getAttribute("data-themes") : "").split(",").map(function (s) { return s.trim(); });
+    }
+
+    var entries = Array.prototype.slice.call(container.querySelectorAll("ol.bibliography > li"));
+    buttons.forEach(function (btn) {
+      var theme = btn.getAttribute("data-theme");
+      var count = document.createElement("span");
+      count.className = "count";
+      count.textContent = theme === "all" ? entries.length : entries.filter(function (li) { return themesOf(li).indexOf(theme) !== -1; }).length;
+      btn.appendChild(count);
+    });
+
     function select(btn) {
       buttons.forEach(function (b) { b.classList.remove("active"); });
       btn.classList.add("active");
@@ -106,6 +136,10 @@ nav_order: 2
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         select(btn);
+        btn.scrollIntoView({ block: "nearest", inline: "center" });
+        // When picked from further down the list, go back to its top.
+        var offset = bar.getBoundingClientRect().bottom - container.getBoundingClientRect().top;
+        if (offset > 0) window.scrollBy(0, -offset);
         // Keep the theme in the address so that a filtered list can be shared.
         var theme = btn.getAttribute("data-theme");
         history.replaceState(null, "", location.pathname + (theme === "all" ? "" : "?theme=" + theme));
