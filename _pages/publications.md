@@ -18,6 +18,7 @@ nav_order: 2
   <button type="button" class="pub-filter-btn active" data-theme="all">All papers</button>
   <button type="button" class="pub-filter-btn" data-theme="driving">Driving</button>
   <button type="button" class="pub-filter-btn" data-theme="foundation-models">Foundation models</button>
+  <button type="button" class="pub-filter-btn" data-theme="vision-language">Vision &amp; language</button>
   <button type="button" class="pub-filter-btn" data-theme="perception">Perception</button>
   <button type="button" class="pub-filter-btn" data-theme="xai">Explainability</button>
   <button type="button" class="pub-filter-btn" data-theme="world-models">World models</button>
@@ -40,7 +41,7 @@ nav_order: 2
     color: inherit;
     opacity: 0.7;
   }
-  @media (max-width: 899px) {
+  @media (max-width: 1099px) {
     /* one line that scrolls sideways */
     .pub-filter {
       flex-wrap: nowrap;
