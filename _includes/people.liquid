@@ -1,6 +1,7 @@
 <ul class="people{% if include.columns %} people-columns{% endif %}">
   {% for person in include.people %}
     {% assign p = person[1] %}
+    {% if include.level and p.level != include.level %}{% continue %}{% endif %}
     <li>
       {% if p.url %}<a class="name" href="{{ p.url }}" target="_blank">{{ p.firstname }} {{ person[0] }}</a>{% else %}<span class="name">{{ p.firstname }} {{ person[0] }}</span>{% endif %}
       <span class="years">{{ p.year }}{% if p.year_end %}–{{ p.year_end }}{% endif %}</span>

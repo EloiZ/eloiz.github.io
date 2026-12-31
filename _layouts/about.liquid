@@ -64,7 +64,12 @@ layout: default
   {% include people.liquid people=site.data.students %}
 
   <h2>Alumni</h2>
-  {% include people.liquid people=site.data.alumni columns=true %}
+  <h3 class="people-level">PhD students</h3>
+  {% include people.liquid people=site.data.alumni level='phd' columns=true %}
+  <h3 class="people-level">Postdocs</h3>
+  {% include people.liquid people=site.data.alumni level='postdoc' columns=true %}
+  <h3 class="people-level">Master's interns</h3>
+  {% include people.liquid people=site.data.alumni level='master' columns=true %}
 {% endif %}
 
 <h2>Scientific Service</h2>

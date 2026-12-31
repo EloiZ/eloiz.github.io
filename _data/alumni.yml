@@ -1,6 +1,8 @@
+# level (required, otherwise the person is not shown): phd, postdoc or master
 "Chambon":                                                                         
     firstname: Loick                                                               
-    position: PhD student co-advised with <a href="https://boulch.eu/" target="_blank">Alexandre Boulch</a> and <a href="https://cord.isir.upmc.fr/" target="_blank">Matthieu Cord</a>
+    level: phd
+    position: Co-advised with <a href="https://boulch.eu/" target="_blank">Alexandre Boulch</a> and <a href="https://cord.isir.upmc.fr/" target="_blank">Matthieu Cord</a>
     position_now: Research scientist at Mistral AI
     url: https://loickch.github.io/                                                 
     year: 2023
@@ -11,7 +13,8 @@
 "Gerard":
     firstname: Valentin
     year: 2024
-    position: Research intern co-advised with <a href="https://eduardovalle.com" target="_blank">Eduardo Valle</a>
+    level: master
+    position: Co-advised with <a href="https://eduardovalle.com" target="_blank">Eduardo Valle</a>
     position_now: PhD student at EPFL with <a href="https://people.epfl.ch/alexandre.alahi" target="_blank">Alexandre Alahi</a>
     url: https://www.linkedin.com/in/valentingerard100/
     paper: [[GIFT, /publications#zablocki2026gift, TMLR'26]]
@@ -19,7 +22,8 @@
 "Yin":
     firstname: Yuan
     year: 2024
-    position: Postdoc co-advised with <a href="https://boulch.eu/" target="_blank">Alexandre Boulch</a>
+    level: postdoc
+    position: Co-advised with <a href="https://boulch.eu/" target="_blank">Alexandre Boulch</a>
     position_now: Research scientist at valeo.ai
     url: https://yuan-yin.github.io/
     paper: [[ReGentS, /publications#yin2024regents, ECCV'24 W-CODA Workshop], [PPT, /publications#xu2026ppt, ICRA'26]]
@@ -28,7 +32,8 @@
     firstname: Florent                                                          
     year: 2020
     year_end: 2023
-    position: PhD student co-advised with <a href="https://cord.isir.upmc.fr/" target="_blank">Matthieu Cord</a>, <a href="https://ptrckprz.github.io/" target="_blank">Patrick Pérez</a>, and <a href="https://lear.inrialpes.fr/people/alahari/" target="_blank">Karteek Alahari</a>
+    level: phd
+    position: Co-advised with <a href="https://cord.isir.upmc.fr/" target="_blank">Matthieu Cord</a>, <a href="https://ptrckprz.github.io/" target="_blank">Patrick Pérez</a>, and <a href="https://lear.inrialpes.fr/people/alahari/" target="_blank">Karteek Alahari</a>
     position_now: Research scientist at Wayve
     url: https://f-barto.github.io/
     paper: [[LaRa, /publications#bartoccioni2022lara, CoRL'22], [LiDARTouch, /publications#bartoccioni2023lidartouch, CVIU'23]]
@@ -36,7 +41,8 @@
 "Cardiel":
     firstname: Amaia                                                               
     year: 2023
-    position: Research intern co-advised with <a href="https://osimeoni.github.io/" target="_blank">Oriane Simeoni</a>
+    level: master
+    position: Co-advised with <a href="https://osimeoni.github.io/" target="_blank">Oriane Simeoni</a>
     position_now: PhD student at valeo.ai
     url: https://www.linkedin.com/in/amaia-cardiel-a63489aa/
     paper: [[LLM-wrapper, /publications#cardiel2025llm-wrapper, ICLR'25]]
@@ -44,7 +50,8 @@
 "Khayatan":
     firstname: Pegah
     year: 2023
-    position: Research intern co-advised with <a href="https://boulch.eu/" target="_blank">Alexandre Boulch</a>
+    level: master
+    position: Co-advised with <a href="https://boulch.eu/" target="_blank">Alexandre Boulch</a>
     position_now: PhD student at Sorbonne Université with <a href="https://cord.isir.upmc.fr/" target="_blank">Matthieu Cord</a>
     url: https://pegah-kh.github.io/
     paper: [[ReGentS, /publications#yin2024regents, ECCV'24 W-CODA Workshop]]
@@ -52,7 +59,8 @@
 "Zemni":
     firstname: Mehdi
     year: 2022
-    position: Research intern co-advised with <a href="https://scholar.google.fr/citations?user=QnRpMJAAAAAJ" target="_blank">Mickaël Chen</a>
+    level: master
+    position: Co-advised with <a href="https://scholar.google.fr/citations?user=QnRpMJAAAAAJ" target="_blank">Mickaël Chen</a>
     position_now: Data scientist at Criteo
     url: https://scholar.google.com/citations?user=2IKUaWAAAAAJ
     paper: [[OCTET, /publications#zemni2023octet, CVPR'23]]
@@ -60,7 +68,8 @@
 "Jacob":
     firstname: Paul
     year: 2021
-    position: Research intern co-advised with <a href="https://scholar.google.fr/citations?user=IFLcfvUAAAAJ" target="_blank">Hédi Ben-Younes</a>
+    level: master
+    position: Co-advised with <a href="https://scholar.google.fr/citations?user=IFLcfvUAAAAJ" target="_blank">Hédi Ben-Younes</a>
     position_now: Research scientist at Mistral AI (previously at Owkin)
     url: https://scholar.google.com/citations?user=BDXMtPy4fmYC
     paper: [[STEEX, /publications#jacob2022steex, ECCV'22]]

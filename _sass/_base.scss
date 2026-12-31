@@ -1555,6 +1555,17 @@ body {
   }
 }
 
+.people-level {
+  margin: 1.25rem 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 400;
+  opacity: 0.75;
+
+  h2 + & {
+    margin-top: 0;
+  }
+}
+
 // Navigation aids and subtle motion
 
 @media (min-width: 576px) {
